@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <title>Manara - Activités</title>
+  <meta name="generator" content="Google Web Designer 16.4.0.0711">
+  <style id="gwd-text-style">
+    p, h1, h2, h3 {
+      margin: 0px;
+    }
+  </style>
+  <style>
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0px;
+      font-family: Tahoma, sans-serif;
+      background-color: white;
+    }
+    .gwd-div-knm9 {
+      height: 100%;
+      background-color: rgb(6, 35, 70);
+      width: 300px;
+      position: absolute;
+      left: 0px;
+      top: 0px;
+    }
+    .gwd-img-gqw8 {
+      width: 160px;
+      height: auto;
+      position: absolute;
+      left: 70px;
+      top: 30px;
+    }
+    .nav-item {
+      width: 260px;
+      color: white;
+      font-size: 24px;
+      text-align: left;
+      padding-left: 40px;
+      position: absolute;
+      cursor: pointer;
+    }
+    #accueil {
+      top: 250px;
+      left: 0px;
+      text-align: left;
+    }
+    #afficherCompte {
+      top: 320px;
+      left: 0px;
+      text-align: left;
+    }
+    #compteEnfants {
+      top: 410px;
+      left: 0px;
+      text-align: left;
+    }
+    #activites {
+      top: 500px;
+      left: 0px;
+      text-align: left;
+    }
+    #planning {
+      top: 570px;
+      text-align: left;
+      left: 0px;
+    }
+    #historiqueTransaction {
+      top: 640px;
+      left: 0px;
+      text-align: left;
+    }
+    .title-page {
+      font-size: 45px;
+      color: rgb(5, 9, 65);
+      position: absolute;
+      left: 455px;
+      top: 44px;
+    }
+    .gwd-div-2x5p {
+      background-color: rgb(218, 221, 227);
+      border-radius: 20px;
+      position: absolute;
+      height: 210px;
+      z-index: 1;
+      top: 130px;
+      transform-origin: 50% 50% 0px;
+      left: 455px;
+      width: 1258px;
+    }
+    .info-text {
+      position: absolute;
+      z-index: 2;
+      color: rgb(5, 9, 65);
+    }
+    #nomActivity {
+      font-size: 32px;
+      font-weight: bold;
+      left: 489px;
+      top: 147px;
+    }
+    #description-label {
+      font-size: 18px;
+      font-weight: bold;
+      left: 482px;
+      top: 222px;
+    }
+    #description-text {
+      font-size: 16px;
+      width: 420px;
+      line-height: 1.4;
+      left: 482px;
+      top: 256px;
+    }
+    .col-center {
+      left: 820px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+    #salle {
+      left: 1025px;
+      top: 164px;
+    }
+    #dateDebut {
+      top: 200px;
+      left: 1025px;
+    }
+    #dateFin {
+      left: 1025px;
+      top: 244px;
+    }
+    #animateurNom {
+      top: 290px;
+      left: 1025px;
+    }
+    .col-right {
+      left: 1150px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+    #tarif {
+      top: 156px;
+      left: 1428px;
+    }
+    #capacity {
+      left: 1428px;
+      top: 213px;
+    }
+    .btn-container {
+      background-color: rgb(6, 35, 70);
+      border-radius: 50px;
+      width: 160px;
+      height: 45px;
+      position: absolute;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      left: 1502px;
+      top: 268px;
+    }
+    .btn-text {
+      color: white;
+      font-size: 20px;
+      font-weight: bold;
+      text-decoration: none;
+    }
+    .footer {
+      position: absolute;
+      bottom: 20px;
+      left: 50px;
+      color: white;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body class="htmlNoPages">
+  <div class="gwd-div-knm9">
+    <img src="../../../../../vues/inscriptionActivites/assets/manara.jpg" class="gwd-img-gqw8">
+    <div class="gwd-div-knm9">
+      <img th:src="@{/images/assets/manara.jpg}" class="gwd-img-gqw8" alt="Logo Manara">
+
+      <a th:href="@{/}" class="nav-item" id="accueil" style="text-decoration: none;">Accueil</a>
+
+      <a th:href="@{/afficher-compte}" class="nav-item" id="afficherCompte" style="text-decoration: none;">Afficher le compte</a>
+
+      <a th:href="@{/profil-enfants}" class="nav-item" id="compteEnfants" style="text-decoration: none;">Comptes enfants</a>
+
+      <a th:href="@{/activites}" class="nav-item" id="activites" style="text-decoration: none;">Activités</a>
+
+      <a th:href="@{/plannings}" class="nav-item" id="planning" style="text-decoration: none;">Plannings</a>
+
+      <a th:href="@{/historique-transactions}" class="nav-item" id="historiqueTransaction" style="text-decoration: none;">Historique transactions</a>
+
+      <div class="footer">Copyright © Manara 2026</div>
+    </div>
+  </div>
+  <h1 class="title-page">Activités</h1>
+  <div th:each="linscrit: ${listeInscription}" class="gwd-div-2x5p">
+    <p th:text="${linscrit.session.activite_id.nom}" class="info-text" id="nomActivity">nomActivity</p>
+    <p th:text="${linscrit.session.activite_id.description}" class="info-text" id="description-label">Description</p>
+    <!--<p class="info-text" id="description-text">
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent lectus sem, faucibus eget urna tempor, feugiat sagittis mauris.
+    </p>-->
+    <p th:text="${linscrit.session.salle}"class="info-text col-center" id="salle">Local :</p>
+    <p th:text="${linscrit.session.date_debut}" class="info-text col-center" id="dateDebut">Date de début :</p>
+    <p th:text="${linscrit.session.date_fin}" class="info-text col-center" id="dateFin">Date de fin :</p>
+    <p class="info-text col-center" id="animateurNom">Animateur :</p>
+    <p th:text="${linscrit.session.activite_id.tarif + '$'}" class="info-text col-right" id="tarif">Tarif :</p>
+    <p th:text="${linscrit.session.capacite}"class="info-text col-right" id="capacity">Capacité :</p>
+    <div class="btn-container">
+      <span class="btn-text">S'inscrire</span>
+    </div>
+  </div>
+</body>
+
+</html>

@@ -1,0 +1,74 @@
+<!--Noémie Gil - Non fonctionnel à 100%, ajout de la fonctionnalité paiement plus tard -->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manara - Historique des transactions</title>
+  <link rel="stylesheet" th:href="@{/css/style2.css}">
+</head>
+
+<body>
+<div class="sidebar">
+  <div class="logo-container">
+    <img th:src="@{/images/logo.jpg}" alt="Logo Manara">
+  </div>
+  <div class="nav-menu">
+    <a class="nav-item" th:href="@{/}" style="display: block; text-decoration: none;">Accueil</a>
+    <a class="nav-item" th:href="@{/afficher-compte}" style="display: block; text-decoration: none;">Afficher le compte</a>
+    <a class="nav-item" th:href="@{/comptes-enfants}" style="display: block; text-decoration: none;">Comptes enfants</a>
+    <a class="nav-item" th:href="@{/activites}" style="display: block; text-decoration: none;">Activités</a>
+    <a class="nav-item" th:href="@{/plannings}" style="display: block; text-decoration: none;">Plannings</a>
+    <a class="nav-item active" th:href="@{/historique-transactions}" style="display: block; text-decoration: none;">Historique transactions</a>
+    <a class="nav-item" th:href="@{/mes-messages}" style="display: block; text-decoration: none;">Mes Messages</a>
+  </div>
+  <div class="sidebar-footer">
+    Copyright <span class="copy-icon">©</span> Manara 2026
+  </div>
+</div>
+
+<div class="main-content">
+  <div class="header-row">
+    <h1 class="page-title">Historique des transactions</h1>
+  </div>
+
+  <table class="transaction-table">
+    <thead>
+    <tr>
+      <th>Date</th>
+      <th>Description de la facture</th>
+      <th>Enfant concerné</th>
+      <th>Montant</th>
+      <th>Statut</th>
+      <th>Action</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="trans : ${transactions}">
+
+      <td th:text="${#dates.format(trans.date_inscription, 'dd-MM-yyyy HH:mm')}">Date</td>
+      <td th:text="${trans.session.activite.nom}">Nom du cours</td>
+
+      <td th:text="${trans.enfant.prenom}">Prénom de l'enfant</td>
+
+      <td th:text="${trans.session.activite.tarif} + ' $'">Prix</td>
+
+      <td>
+        <span th:if="${trans.statut.name() == 'ACCEPTEE'}" class="statut-paye">Acceptée / Payé</span>
+        <span th:if="${trans.statut.name() == 'ATTENTE'}" class="statut-attente">En attente</span>
+        <span th:if="${trans.statut.name() == 'REFUSEE'}" class="statut-refuse">Refusée</span>
+      </td>
+    </tr>
+
+    <tr th:if="${transactions == null or transactions.isEmpty()}">
+      <td colspan="5" style="text-align: center; color: gray; font-style: italic;">
+        Aucune transaction ou inscription pour le moment.
+      </td>
+    </tr>
+    </tbody>
+  </table>
+
+</div>
+</body>
+</html>

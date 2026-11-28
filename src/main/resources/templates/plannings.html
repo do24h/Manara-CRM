@@ -1,0 +1,83 @@
+<!--Noémie Gil -->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manara - Plannings</title>
+  <link rel="stylesheet" th:href="@{/css/style2.css}">
+</head>
+
+<body>
+<div class="sidebar">
+  <div class="logo-container"><img th:src="@{/images/logo.jpg}" style="width: 140px;" alt="Logo Manara"></div>
+  <div class="nav-menu">
+    <a class="nav-item" th:href="@{/}" style="display: block; text-decoration: none;">Accueil</a>
+    <a class="nav-item" th:href="@{/afficher-compte}" style="display: block; text-decoration: none;">Afficher le compte</a>
+    <a class="nav-item" th:href="@{/comptes-enfants}" style="display: block; text-decoration: none;">Comptes enfants</a>
+    <a class="nav-item" th:href="@{/activites}" style="display: block; text-decoration: none;">Activités</a>
+    <a class="nav-item active" th:href="@{/plannings}" style="display: block; text-decoration: none;">Plannings</a>
+    <a class="nav-item" th:href="@{/historique-transactions}" style="display: block; text-decoration: none;">Historique transactions</a>
+    <a class="nav-item" th:href="@{/mes-messages}" style="display: block; text-decoration: none;">Mes Messages</a>
+  </div>
+  <div class="sidebar-footer">Copyright <span class="copy-icon">©</span> Manara 2026</div>
+</div>
+
+<div class="main-content">
+  <div class="header-row">
+    <h1 class="page-title">Planning des activités</h1>
+
+    <a th:href="@{/activites}" class="btn-ajout">
+      <img th:src="@{/images/assets/add (1).png}" alt="Ajouter">
+      <span>Inscrire à un cours</span>
+    </a>
+  </div>
+
+  <div th:if="${#lists.isEmpty(inscriptions)}" style="margin-top: 50px; font-size: 24px; color: #666;">
+    <p>Aucune activité n'est prévue pour cet enfant.</p>
+  </div>
+
+  <ul class="timeline" th:unless="${#lists.isEmpty(inscriptions)}">
+    <li th:each="ins : ${inscriptions}" class="timeline-item">
+
+      <div class="time-badge" th:text="${#dates.format(ins.session.dateDebut, 'dd MMMM yyyy - HH:mm')}">
+        Date et heure
+      </div>
+
+      <div class="activity-card">
+        <h3 class="activity-title" th:text="${ins.session.activite.nom}">Nom du cours</h3>
+
+        <div class="activity-info-list">
+
+          <div class="info-row">
+            <span class="info-label"> Lieu :</span>
+            <span class="info-value" th:text="${ins.session.salle}">Gymnase</span>
+          </div>
+
+          <div class="info-row">
+            <span class="info-label"> Enfant :</span>
+            <span class="info-value" th:text="${ins.enfant.prenom} + ' ' + ${ins.enfant.nom}">Prénom Nom</span>
+          </div>
+
+          <div class="info-row">
+            <span class="info-label">Statut :</span>
+            <span class="info-value">
+            <span th:if="${ins.statut.name() == 'ACCEPTEE'}" class="badge-acceptee">CONFIRMÉE</span>
+            <span th:if="${ins.statut.name() == 'ATTENTE'}" class="badge-attente">EN ATTENTE</span>
+            <span th:if="${ins.statut.name() == 'REFUSEE'}" class="badge-refusee">REFUSÉE</span>
+          </span>
+          </div>
+
+          <div class="info-row description-row">
+            <span class="info-label"> Description :</span>
+            <span class="info-value" th:text="${ins.session.activite.description}">Détails du cours...</span>
+          </div>
+
+        </div> </div> </li>
+  </ul>
+
+</div>
+
+</body>
+</html>

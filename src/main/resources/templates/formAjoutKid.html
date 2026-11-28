@@ -1,0 +1,124 @@
+<!--Noémie Gil -->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="generator" content="Google Web Designer 16.4.1.0219">
+  <title>Manara - Ajouter un enfant</title>
+  <link rel="stylesheet" th:href="@{/css/style2.css}">
+</head>
+
+<body class="htmlNoPages">
+<div class="sidebar">
+  <div class="logo-container">
+    <img th:src="@{/images/logo.jpg}" alt="Logo Manara">
+  </div>
+  <div class="nav-menu">
+    <a class="nav-item" th:href="@{/}" style="text-decoration: none; display: block;">Accueil</a>
+    <a class="nav-item" th:href="@{/afficher-compte}" style="text-decoration: none; display: block;">Afficher le compte</a>
+    <a class="nav-item" th:href="@{/comptes-enfants}" style="text-decoration: none; display: block;">Comptes enfants</a>
+    <a class="nav-item" th:href="@{/activites}" style="text-decoration: none; display: block;">Activités</a>
+    <a class="nav-item" th:href="@{/plannings}" style="text-decoration: none; display: block;">Plannings</a>
+    <a class="nav-item" th:href="@{/historique-transactions}" style="text-decoration: none; display: block;">Historique transactions</a>
+    <a class="nav-item active" th:href="@{/mes-messages}" style="text-decoration: none; display: block;">Mes Messages</a>
+  </div>
+  <div class="sidebar-footer">
+    Copyright <span class="copy-icon">©</span> Manara 2026
+  </div>
+</div>
+</div>
+</div>
+<div class="main-content">
+  <div style="width: 100%; max-width: 1100px; display: flex; flex-direction: column; align-items: flex-start;">
+    <h1 class="page-title">Ajouter un enfant</h1>
+    <form class="form-card" th:action="@{/enfant/ajouter}" th:object="${enfant}" method="post">
+      <p class="section-p" style="margin-top: 0;">1. Identification</p>
+      <div class="row">
+        <div class="field-group">
+          <span class="label-span">Nom :</span>
+          <input type="text" class="input-text" style="width: 250px;" th:field="*{nom}" required="">
+        </div>
+        <div class="field-group">
+          <span class="label-span">Prénom :</span>
+          <input type="text" class="input-text" style="width: 250px;" th:field="*{prenom}" required="">
+        </div>
+      </div>
+      <div class="row">
+        <div class="field-group">
+          <span class="label-span">Date de naissance :</span>
+          <input type="date" name="dateNaissance" class="input-text" th:field="*{dateNaissance}" required="">
+        </div>
+        <div class="field-group">
+          <span class="label-span">Groupe sanguin :</span>
+          <div class="check-group">
+            <label class="check-item">
+              <input type="radio" th:field="*{groupeSanguin}" value="A"> A</label>
+            <label class="check-item">
+              <input type="radio" th:field="*{groupeSanguin}" value="B"> B</label>
+            <label class="check-item">
+              <input type="radio" th:field="*{groupeSanguin}" value="AB"> AB</label>
+            <label class="check-item">
+              <input type="radio" th:field="*{groupeSanguin}" value="O"> O</label>
+            <span class="label-span" style="margin-left: 20px;">Rh :</span>
+            <select class="input-text" th:field="*{rh}">
+              <option value="+">+</option>
+              <option value="-">-</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <p class="section-p">2. Contacts d'urgence</p>
+      <div class="row">
+        <div class="field-group">
+          <span class="label-span">Personne à prévenir :</span>
+          <input type="text" class="input-text" style="width: 350px;" th:field="*{personneUrgence}" required="">
+        </div>
+        <div class="field-group">
+          <span class="label-span">Téléphone :</span>
+          <input type="tel" class="input-text" style="width: 200px;" th:field="*{telephoneUrgence}" required="">
+        </div>
+      </div>
+      <p class="section-p">3. Antécédents &amp; Santé</p>
+      <div class="row">
+        <span class="label-span">Allergies connues :</span>
+        <input type="text" class="input-text" style="width: 500px;" th:field="*{allergies}">
+      </div>
+      <div class="row">
+        <span class="label-span">Conditions chroniques :</span>
+        <div class="check-group">
+          <label class="check-item">
+            <input type="checkbox" th:field="*{conditionsChroniques}" value="Diabète"> Diabète</label>
+          <label class="check-item">
+            <input type="checkbox" th:field="*{conditionsChroniques}" value="Asthme"> Asthme</label>
+          <label class="check-item">
+            <input type="checkbox" th:field="*{conditionsChroniques}" value="Hypertension"> Hypertension</label>
+          <label class="check-item">Autre :</label>
+          <input type="text" class="input-text" style="width: 150px;" th:field="*{autreCondition}">
+        </div>
+      </div>
+      <div class="button-row">
+        <a th:href="@{/comptes-enfants}" class="btn btn-annuler">Annuler</a>
+        <button type="submit" class="btn btn-valider">Valider</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script th:inline="javascript">
+  /*<![CDATA[*/
+
+  // Thymeleaf va injecter le texte de l'erreur ici s'il y en a une
+  var messageErreur = /*[[${popupErreur}]]*/ null;
+
+  // Si la variable n'est pas vide, on lance le pop-up du navigateur !
+  if (messageErreur != null) {
+    alert(messageErreur);
+  }
+
+  /*]]>*/
+</script>
+</body>
+
+</html>

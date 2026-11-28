@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <title>Manara - Activités</title>
+  <link rel="stylesheet" th:href="@{/css/style2.css}">
+</head>
+
+<body>
+<div class="sidebar">
+  <div class="logo-container">
+    <img th:src="@{/images/logo.jpg}" alt="Logo Manara">
+  </div>
+  <div class="nav-menu">
+    <a class="nav-item" th:href="@{/}" style="display: block; text-decoration: none;">Accueil</a>
+    <a class="nav-item" th:href="@{/afficher-compte}" style="display: block; text-decoration: none;">Afficher le compte</a>
+    <a class="nav-item" th:href="@{/comptes-enfants}" style="display: block; text-decoration: none;">Comptes enfants</a>
+    <a class="nav-item active" th:href="@{/activites}" style="display: block; text-decoration: none;">Activités</a>
+    <a class="nav-item" th:href="@{/plannings}" style="display: block; text-decoration: none;">Plannings</a>
+    <a class="nav-item" th:href="@{/historique-transactions}" style="display: block; text-decoration: none;">Historique transactions</a>
+    <a class="nav-item" th:href="@{/mes-messages}" style="display: block; text-decoration: none;">Mes Messages</a>
+  </div>
+  <div class="sidebar-footer">
+    Copyright <span class="copy-icon">©</span> Manara 2026
+  </div>
+</div>
+
+<div class="main-content">
+  <div class="header-row">
+    <h1 class="page-title">Activités disponibles</h1>
+  </div>
+
+  <div class="activity-card" th:each="sess : ${sessions}">
+
+    <div class="col-gauche">
+      <h2 class="nom-activite" th:text="${sess.activite.nom}">Nom Activité</h2>
+      <p class="desc-label">Description</p>
+      <p class="desc-text" th:text="${sess.activite.description}">Description...</p>
+    </div>
+
+    <div class="col-centre">
+      <p class="info-line">Local : <span class="info-val" th:text="${sess.salle}">Salle</span></p>
+      <p class="info-line">Début : <span class="info-val" th:text="${#dates.format(sess.dateDebut, 'dd-MM-yyyy')}"></span></p>
+      <p class="info-line">Fin : <span class="info-val" th:text="${#dates.format(sess.dateFin, 'dd-MM-yyyy')}"></span></p>
+    </div>
+
+    <div class="col-droite">
+      <div style="width: 100%;">
+        <p class="tarif-line">Tarif : <span class="info-val" th:text="${sess.activite.tarif} + ' $'"></span></p>
+        <p class="tarif-line">Disponibilité :
+          <span class="info-val" th:text="${sess.placesRestantes != null ? sess.placesRestantes : 0} + ' place(s)'"></span>
+        </p>
+      </div>
+
+      <a th:if="${sess.placesRestantes != null and sess.placesRestantes > 0}"
+         class="btn-inscrire"
+         th:href="@{/activite/inscription/{id}(id=${sess.activite.id}, sessionId=${sess.id})}">
+        S'inscrire
+      </a>
+
+      <a th:if="${sess.placesRestantes == null or sess.placesRestantes <= 0}"
+         class="btn-inscrire btn-attente"
+         th:href="@{/activite/inscription/{id}(id=${sess.activite.id}, sessionId=${sess.id})}"> Liste d'attente
+      </a>
+    </div>
+
+  </div>
+
+  <div th:if="${#lists.isEmpty(sessions)}" style="margin-top: 50px; font-size: 20px; color: #666;">
+    <p>Aucune session disponible pour le moment.</p>
+  </div>
+
+</div>
+</body>
+</html>

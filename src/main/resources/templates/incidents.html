@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.1/dist/js/bootstrap.min.js" ></script>
+</head>
+<body>
+<p></p>
+<div class="full-details">
+<table  class="table table-bordered table-striped table-hover table-responsive-xl">
+    <tr>
+        <th>Prenom</th>
+        <th>Nom</th>
+        <th>Date de l'incident</th>
+        <th>Description</th>
+    </tr>
+    <tr th:each="incidents : ${listeIncidents}">
+        <td  th:text="${incidents.enfant.prenom}">Alfreds Futterkiste</td>
+        <td th:text="${incidents.enfant.nom}">Maria Anders</td>
+        <td th:text="${incidents.date_incident}">Germany</td>
+        <td th:text="${incidents.description}">Germany</td>
+    </tr>
+</table>
+</div>
+</body>
+</html>

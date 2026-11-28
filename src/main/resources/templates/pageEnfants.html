@@ -1,0 +1,107 @@
+<!--Noémie Gil -->
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="generator" content="Google Web Designer 16.4.1.0219">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manara - Comptes Enfants</title>
+  <link rel="stylesheet" th:href="@{/css/style2.css}">
+</head>
+
+<body>
+<div class="sidebar">
+  <div class="logo-container"><img th:src="@{/images/logo.jpg}" style="width: 140px;" alt="Logo Manara"></div>
+  <div class="nav-menu">
+    <a class="nav-item" th:href="@{/}" style="display: block; text-decoration: none;">Accueil</a>
+    <a class="nav-item" th:href="@{/afficher-compte}" style="display: block; text-decoration: none;">Afficher le compte</a>
+    <a class="nav-item active" th:href="@{/comptes-enfants}" style="display: block; text-decoration: none;">Comptes enfants</a>
+    <a class="nav-item" th:href="@{/activites}" style="display: block; text-decoration: none;">Activités</a>
+    <a class="nav-item" th:href="@{/plannings}" style="display: block; text-decoration: none;">Plannings</a>
+    <a class="nav-item" th:href="@{/historique-transactions}" style="display: block; text-decoration: none;">Historique transactions</a>
+    <a class="nav-item" th:href="@{/mes-messages}" style="display: block; text-decoration: none;">Mes Messages</a>
+  </div>
+  <div class="sidebar-footer">Copyright <span class="copy-icon">©</span> Manara 2026</div>
+</div>
+
+<div class="main-content">
+  <div class="header-row">
+    <h1 class="page-title">Comptes enfants</h1>
+
+    <a th:href="@{/enfant/nouveau}" class="btn-ajout">
+      <img th:src="@{/images/assets/add (1).png}" alt="Ajouter">
+      <span>Ajouter un enfant</span>
+    </a>
+  </div>
+
+  <div th:if="${erreurSuppression}" style="background-color: #ffe6e6; color: #cc0000; padding: 15px; border-radius: 15px; border: 2px solid #cc0000; margin-bottom: 30px; width: 100%; max-width: 1100px; text-align: center; font-size: 20px; font-weight: bold;">
+    <span th:text="${erreurSuppression}"></span>
+  </div>
+
+  <div class="child-card"  th:id="'card-' + ${enfant.id}" th:each="enfant : ${enfants}">
+
+    <div class="info-container">
+      <div class="name-row">
+        <span th:text="${enfant.nom}">Nom</span>
+        <span th:text="${enfant.prenom}">Prenom</span>
+      </div>
+      <div class="age-text" th:text="${enfant.age} + ' ans'">Age</div>
+    </div>
+
+    <div class="actions">
+      <div class="icon-row">
+        <a th:href="@{/modifier-enfant/{id}(id=${enfant.id})}">
+          <img th:src="@{/images/assets/pen.png}" class="action-icon" alt="Modifier">
+        </a>
+        <a href="javascript:void(0);" th:onclick="'supprimerEnfantAjax(' + ${enfant.id} + ')'">
+        <img th:src="@{/images/assets/delete.png}" class="action-icon" alt="Supprimer">
+      </a>
+      </div>
+      <a th:href="@{/fiche-medicale/{id}(id=${enfant.id})}" class="fiche-link">Fiche médicale</a>
+    </div>
+
+  </div>
+  <div th:if="${#lists.isEmpty(enfants)}" style="margin-top: 50px; font-size: 24px; color: #666;">
+    <p>Aucun profil enfant n'a encore été créé.</p>
+  </div>
+
+</div>
+
+<script th:inline="javascript">
+  function supprimerEnfantAjax(id) {
+    if (!confirm("Voulez-vous vraiment supprimer ce profil ?")) return;
+
+    // Appel asynchrone (Ajax) au serveur
+    fetch('/api/enfants/' + id, {
+      method: 'DELETE'
+    })
+            .then(response => {
+              if (response.ok) {
+                // Animation de disparition
+                const card = document.getElementById('card-' + id);
+                card.style.transition = "all 0.4s ease";
+                card.style.opacity = "0";
+                card.style.transform = "translateX(20px)";
+
+                setTimeout(() => {
+                  card.remove();
+                  // Si c'était le dernier enfant, on peut afficher le message "Aucun profil"
+                  if (document.querySelectorAll('.child-card').length === 0) {
+                    location.reload(); // Simple recharge si la liste est vide pour montrer le message par défaut
+                  }
+                }, 400);
+              } else {
+                // Si le serveur renvoie une erreur (ex: enfant lié à une inscription)
+                response.text().then(text => alert(text));
+              }
+            })
+            .catch(error => {
+              alert("Erreur de connexion au serveur.");
+            });
+  }
+</script>
+</body>
+
+</html>

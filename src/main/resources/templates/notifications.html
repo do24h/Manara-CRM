@@ -1,0 +1,71 @@
+<!--Noémie Gil -->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manara - Mes Messages</title>
+  <link rel="stylesheet" th:href="@{/css/style2.css}">
+
+
+</head>
+
+<body>
+<div class="sidebar">
+  <div class="logo-container">
+    <img th:src="@{/images/logo.jpg}" alt="Logo Manara">
+  </div>
+  <div class="nav-menu">
+    <a class="nav-item" th:href="@{/}" style="text-decoration: none; display: block;">Accueil</a>
+    <a class="nav-item" th:href="@{/afficher-compte}" style="text-decoration: none; display: block;">Afficher le compte</a>
+    <a class="nav-item" th:href="@{/comptes-enfants}" style="text-decoration: none; display: block;">Comptes enfants</a>
+    <a class="nav-item" th:href="@{/activites}" style="text-decoration: none; display: block;">Activités</a>
+    <a class="nav-item" th:href="@{/plannings}" style="text-decoration: none; display: block;">Plannings</a>
+    <a class="nav-item" th:href="@{/historique-transactions}" style="text-decoration: none; display: block;">Historique transactions</a>
+    <a class="nav-item active" th:href="@{/mes-messages}" style="text-decoration: none; display: block;">Mes Messages</a>
+  </div>
+  <div class="sidebar-footer">
+    Copyright <span class="copy-icon">©</span> Manara 2026
+  </div>
+</div>
+
+<div class="main-content">
+  <h1 class="page-title">Mes Messages</h1>
+
+  <div class="messages-container">
+
+    <div th:if="${#lists.isEmpty(messages)}" class="empty-state">
+      <p>Vous n'avez aucun nouveau message pour le moment.</p>
+    </div>
+
+    <div th:each="msg : ${messages}" class="message-card">
+      <div class="message-header">
+        <div class="message-sender">Centre Communautaire Manara</div>
+        <div class="message-date" th:text="${#dates.format(msg.date_envoi, 'dd MMMM yyyy - HH:mm')}">Date</div>
+      </div>
+
+      <div class="message-body" th:id="'texte-msg-' + ${msg.id}" th:text="${msg.message}">
+        Contenu du message ici...
+      </div>
+
+      <button class="btn-lire-plus" th:onclick="'deroulerMessage(' + ${msg.id} + ', this)'">Lire la suite</button>
+    </div>
+
+  </div>
+</div>
+
+<script th:inline="javascript">
+  function deroulerMessage(id, bouton) {
+    const texte = document.getElementById('texte-msg-' + id);
+
+    texte.classList.toggle('ouvert');
+
+    if (texte.classList.contains('ouvert')) {
+      bouton.innerText = "Réduire le message";
+    } else {
+      bouton.innerText = "Lire la suite";
+    }
+  }
+</script>
+</body>
+</html>

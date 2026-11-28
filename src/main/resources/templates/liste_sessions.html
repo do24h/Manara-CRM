@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+<div>
+  <h2>Liste Refusee</h2>
+<table th:each="lrefuse : ${listeRefused}">
+  <tr>
+    <th>Id</th>
+    <th>Nom</th>
+    <th>Activité</th>
+    <th>Session</th>
+  </tr>
+  <tr>
+    <td th:text="${lrefuse.id}">Alfreds Futterkiste</td>
+    <td th:text="${lrefuse.enfant.prenom + ' ' + lrefuse.enfant.nom}">Maria Anders</td>
+    <td th:text="${lrefuse.session.activite_id.nom}">Germany</td>
+    <td th:text="${lrefuse.session.date_debut+ ' ' +lrefuse.session.date_fin}">Germany</td>
+  </tr>
+</table>
+</div>
+
+<div>
+  <h2>Liste Acceptee</h2>
+  <table th:each="laccept : ${listeAccepted}">
+    <tr>
+      <th>Id</th>
+      <th>Nom</th>
+      <th>Activité</th>
+      <th>Session</th>
+    </tr>
+    <tr>
+      <td th:text="${laccept.id}">Alfreds Futterkiste</td>
+      <td th:text="${laccept.enfant.prenom + ' ' + laccept.enfant.nom}">Maria Anders</td>
+      <td th:text="${laccept.session.activite_id.nom}">Germany</td>
+      <td th:text="${laccept.session.date_debut+ ' ' +laccept.session.date_fin}">Germany</td>
+    </tr>
+  </table>
+</div>
+
+</body>
+</html>

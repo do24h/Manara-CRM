@@ -1,0 +1,106 @@
+<!--Noémie Gil -->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manara - Fiche Médicale</title>
+  <link rel="stylesheet" th:href="@{/css/style2.css}">
+</head>
+
+<body>
+<div class="sidebar">
+  <div class="logo-container">
+    <img th:src="@{/images/logo.jpg}" alt="Logo Manara">
+  </div>
+  <div class="nav-menu">
+    <a class="nav-item" th:href="@{/}" style="display: block; text-decoration: none;">Accueil</a>
+    <a class="nav-item" th:href="@{/afficher-compte}" style="display: block; text-decoration: none;">Afficher le compte</a>
+    <a class="nav-item active" th:href="@{/comptes-enfants}" style="display: block; text-decoration: none;">Comptes enfants</a>
+    <a class="nav-item" th:href="@{/activites}" style="display: block; text-decoration: none;">Activités</a>
+    <a class="nav-item" th:href="@{/plannings}" style="display: block; text-decoration: none;">Plannings</a>
+    <a class="nav-item" th:href="@{/historique-transactions}" style="display: block; text-decoration: none;">Historique transactions</a>
+    <a class="nav-item" th:href="@{/mes-messages}" style="display: block; text-decoration: none;">Mes Messages</a>
+  </div>
+  <div class="sidebar-footer">
+    Copyright <span class="copy-icon">©</span> Manara 2026
+  </div>
+</div>
+
+<div class="main-content">
+  <h1 class="page-title">Fiche médicale de <span th:text="${enfant.prenom}"></span></h1>
+
+  <div class="form-card" th:object="${enfant}">
+
+    <p class="section-p">1. Identification</p>
+    <div class="row">
+      <div class="field-group">
+        <span class="label-span">Nom :</span>
+        <input type="text" class="input-text" style="width: 250px;" th:field="*{nom}" disabled>
+      </div>
+      <div class="field-group">
+        <span class="label-span">Prénom :</span>
+        <input type="text" class="input-text" style="width: 250px;" th:field="*{prenom}" disabled>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="field-group">
+        <span class="label-span">Date de naissance :</span>
+        <input type="date" class="input-text" th:field="*{dateNaissance}" disabled>
+      </div>
+      <div class="field-group">
+        <span class="label-span">Groupe sanguin :</span>
+        <div class="check-group">
+          <label class="check-item"><input type="radio" th:field="*{groupeSanguin}" value="A" disabled> A</label>
+          <label class="check-item"><input type="radio" th:field="*{groupeSanguin}" value="B" disabled> B</label>
+          <label class="check-item"><input type="radio" th:field="*{groupeSanguin}" value="AB" disabled> AB</label>
+          <label class="check-item"><input type="radio" th:field="*{groupeSanguin}" value="O" disabled> O</label>
+
+          <span class="label-span" style="margin-left: 20px;">Rh :</span>
+          <select class="input-text" th:field="*{rh}" disabled>
+            <option value="+">+</option>
+            <option value="-">-</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <p class="section-p">2. Contacts d'urgence</p>
+    <div class="row">
+      <div class="field-group">
+        <span class="label-span">Personne à prévenir :</span>
+        <input type="text" class="input-text" style="width: 350px;" th:field="*{personneUrgence}" disabled>
+      </div>
+      <div class="field-group">
+        <span class="label-span">Téléphone :</span>
+        <input type="tel" class="input-text" style="width: 200px;" th:field="*{telephoneUrgence}" disabled>
+      </div>
+    </div>
+
+    <p class="section-p">3. Antécédents & Santé</p>
+    <div class="row">
+      <span class="label-span">Allergies connues :</span>
+      <input type="text" class="input-text" style="width: 500px;" th:field="*{allergies}" disabled>
+    </div>
+
+    <div class="row">
+      <span class="label-span">Conditions chroniques :</span>
+      <div class="check-group">
+        <label class="check-item"><input type="checkbox" th:field="*{conditionsChroniques}" value="Diabète" disabled> Diabète</label>
+        <label class="check-item"><input type="checkbox" th:field="*{conditionsChroniques}" value="Asthme" disabled> Asthme</label>
+        <label class="check-item"><input type="checkbox" th:field="*{conditionsChroniques}" value="Hypertension" disabled> Hypertension</label>
+        <label class="check-item">Autre :</label>
+        <input type="text" class="input-text" style="width: 150px;" th:field="*{autreCondition}" disabled>
+      </div>
+    </div>
+
+    <div class="button-row">
+      <a th:href="@{/comptes-enfants}" class="btn btn-annuler" style="width: 300px;">Retour aux profils</a>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+
+<!-- Doha hajji
+* la Page de connexion
+-->
+<head>
+    <meta charset="utf-8">
+    <title>Connexion - Manara Center</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/css/style.css}"/>
+
+</head>
+
+<body class="page-connexion">
+
+<div class="wrapper">
+
+    <form th:action="@{/connexion}" method="post" class="section-login">
+        <h2>Connexion</h2>
+        <p th:if="${erreur}" th:text="${erreur}" style="color:red; font-weight:bold;"></p>
+        <input type="text" name="email" placeholder="Email" required>
+        <input type="password" name="mdp" placeholder="Mot de passe" required>
+        <button type="submit">Se connecter</button>
+        <button type="button" class="btn-retour" th:onclick="|window.location.href='@{/}'|">Retour Accueil</button>
+        <a th:href="@{/inscription}">Créer un compte</a>
+
+    </form>
+
+    <div class="section-logo">
+        <img th:src="@{/images/logo.jpg}">
+    </div>
+
+</div>
+
+</body>
+
+</html>

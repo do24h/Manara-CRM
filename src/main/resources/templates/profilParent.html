@@ -1,0 +1,94 @@
+<!--Noémie Gil -->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manara - Mon Profil</title>
+
+  <link rel="stylesheet" th:href="@{/css/style2.css}">
+</head>
+
+<body>
+<div class="sidebar">
+  <div class="logo-container">
+    <img th:src="@{/images/logo.jpg}" alt="Logo Manara">
+  </div>
+  <div class="nav-menu">
+    <a class="nav-item" th:href="@{/}" style="text-decoration: none; display: block;">Accueil</a>
+    <a class="nav-item active" th:href="@{/afficher-compte}" style="text-decoration: none; display: block;">Afficher le compte</a>
+    <a class="nav-item" th:href="@{/comptes-enfants}" style="text-decoration: none; display: block;">Comptes enfants</a>
+    <a class="nav-item" th:href="@{/activites}" style="text-decoration: none; display: block;">Activités</a>
+    <a class="nav-item" th:href="@{/plannings}" style="text-decoration: none; display: block;">Plannings</a>
+    <a class="nav-item" th:href="@{/historique-transactions}" style="text-decoration: none; display: block;">Historique transactions</a>
+    <a class="nav-item" th:href="@{/mes-messages}" style="text-decoration: none; display: block;">Mes Messages</a>
+  </div>
+  <div class="sidebar-footer">
+    Copyright <span class="copy-icon">©</span> Manara 2026
+  </div>
+</div>
+
+<div class="main-content">
+
+    <div style="width: 100%; max-width: 1100px; display: flex; flex-direction: column; align-items: flex-start;">
+      <h1 class="page-title">Mon Profil Utilisateur</h1>
+
+      <div th:if="${erreurMdp}" style="background-color: #ffe6e6; color: #cc0000; padding: 10px; border-radius: 5px; margin-bottom: 15px; text-align: center; font-weight: bold;">
+        <span th:text="${erreurMdp}"></span>
+      </div>
+
+      <form class="form-card" th:action="@{/profil/modifier}" method="post">
+
+        <p class="section-p" style="margin-top: 0;">Informations personnelles</p>
+        <div class="row">
+          <div class="field-group" style="flex: 1;">
+            <span class="label-span">Prénom</span>
+            <input type="text" class="input-text" name="prenom" th:value="${parent.utilisateur.prenom}" required>
+          </div>
+          <div class="field-group" style="flex: 1;">
+            <span class="label-span">Nom</span>
+            <input type="text" class="input-text" name="nom" th:value="${parent.utilisateur.nom}" required>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field-group" style="flex: 1;">
+            <span class="label-span">Adresse courriel</span>
+            <input type="email" class="input-text input-readonly" name="email" th:value="${parent.utilisateur.email}" readonly>
+          </div>
+        </div>
+
+        <p class="section-p">Coordonnées</p>
+        <div class="row">
+          <div class="field-group" style="flex: 1;">
+            <span class="label-span">Numéro de téléphone</span>
+            <input type="tel" class="input-text" name="telephone" th:value="${parent.telephone}" placeholder="(514) 000-0000">
+          </div>
+          <div class="field-group" style="flex: 2;">
+            <span class="label-span">Adresse complète</span>
+            <input type="text" class="input-text" name="adresse" th:value="${parent.adresse}" placeholder="123 Rue Principale, Ville, QC">
+          </div>
+        </div>
+
+        <div th:if="${messageSucces}" style="color: green; font-weight: bold; font-size: 18px; margin-top: 20px;">
+          <p th:text="${messageSucces}">Profil mis à jour avec succès !</p>
+        </div>
+
+        <div class="row" style="margin-top: 20px; border-top: 1px solid #ccc; padding-top: 20px;">
+          <div class="field-group">
+            <span class="label-span" style="color: #cc0000; font-weight: bold;">Confirmez votre mot de passe actuel pour sauvegarder :</span>
+            <input type="password" class="input-text" name="motDePasseConfirm" required style="border-color: #cc0000;">
+          </div>
+        </div>
+
+        <div class="button-row">
+          <a th:href="@{/}" class="btn btn-annuler">Retour à l'accueil</a>
+          <button type="submit" class="btn btn-valider">Mettre à jour</button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</body>
+</html>

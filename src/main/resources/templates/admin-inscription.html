@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <title>undefined</title>
+  <meta name="generator" content="Google Web Designer 16.4.0.0711">
+  <link href="../css/admin-inscription.css" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.1/dist/js/bootstrap.min.js" ></script>
+</head>
+
+<body class="htmlNoPages">
+
+<label id="label_6" class="gwd-label-ig14">Liste des inscription</label>
+<div class="gwd-div-7cp1-header" id="header"></div>
+<div class="gwd-div-zhrg-footer" id="footer"></div>
+<p class="gwd-p-1pay">Menu nav thingy</p>
+
+<div  class="alert alert-success text-center">
+  <span th:if="${message_accepted!= null}">[[${message_accepted}]]</span>
+  <span th:if="${message_refused!= null}">[[${message_refused}]]</span>
+</div>
+
+<div th:each="inscrit : ${listeInscriptions}" class="gwd-div-1tq3">
+  <a th:href="@{'/status/accepter/' + ${inscrit.id}}"><button id="button_5" class="gwd-button-2da4 gwd-button-cx6v gwd-button-bt5r gwd-button-h8yl">Accepter</button></a>
+  <a th:href="@{'/liste/sessions/' + ${inscrit.session.id}}"><button id="button_6" class="gwd-button-cx6v gwd-button-a5cc gwd-button-3sxr gwd-button-1nar">Consulter liste pour ce cours</button></a>
+  <a th:href="@{'/status/refuser/' + ${inscrit.id}}"><button id="button_7" class="gwd-button-cx6v gwd-button-jy2y gwd-button-1cws gwd-button-10zk">Refuser</button></a>
+  <label th:text="${inscrit.id}" id="label_23" class="gwd-label-1wie">inscription_id</label>
+  <!--<img class="gwd-img-3kpj" src="https://media.istockphoto.com/id/1915382108/photo/smiling-friendly-confident-millennial-caucasian-lady-manager-teacher-in-formal-wear-with.webp?s=2048x2048&amp;w=is&amp;k=20&amp;c=zwGUx080zaIZ5FYx59E7CGgxhHncHVoLnJ7CCQP1Y98=" alt="pfp">-->
+  <div class="gwd-div-2s3a gwd-div-1blg">
+    <label  id="label_24" class="gwd-label-1ky7">Nom:</label>
+    <label th:text="${inscrit.enfant.prenom + ' ' + inscrit.enfant.nom}" id="label_27" class="gwd-label-od4m">prenom_nom</label>
+
+    <label id="label_25" class="gwd-label-4tqc">Date:</label>
+    <label th:text="${inscrit.date_inscription}" id="label_28" class="gwd-label-c9e5">day_format_year</label>
+
+    <label id="label_26" class="gwd-label-zjqx">Activité:</label>
+    <label th:text="${inscrit.session.activite_id.nom}" id="label_29" class="gwd-label-11je">activite_nom</label>
+
+    <label id="label_30" class="gwd-label-18vb">Capacité:</label>
+    <label th:text="${inscrit.session.capacite}" id="label_31" class="gwd-label-1pym gwd-label-xprp gwd-label-1jys">capacite</label>
+    <!--temporary fix css :p-->
+    <div style="margin-left: 650px">
+      <label >Status:</label>
+    </div>
+    <div style="margin-left: 350px">
+      <label th:text="${inscrit.statut}"  class="gwd-label-11je">status</label>
+    </div>
+  </div>
+</div>
+</body>
+
+</html>
